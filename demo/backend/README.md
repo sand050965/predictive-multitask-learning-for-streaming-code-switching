@@ -5,7 +5,7 @@ token-lookup baseline (Section 9.2) to the frontend in `demo/frontend`. It also 
 script required by R-DELIV-2. The frontend keeps every pair in its menu, but the API serves only the pairs its
 checkpoints were trained on (en-ko) and answers the others with a 400 explaining why.
 
-The preprocessing in `cs_demo/pipeline.py` is copied from `streaming_dataloader.ipynb`. `scripts/build_assets.py`
+The preprocessing in `cs_demo/pipeline.py` is copied from `multitask_cs_pipeline.ipynb`. `scripts/build_assets.py`
 checks that it reproduces the notebook's test positions and baseline F1 exactly (`PARITY OK`), so the served models
 see exactly the input they were trained on.
 

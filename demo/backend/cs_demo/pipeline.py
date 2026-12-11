@@ -1,6 +1,6 @@
 """Text preprocessing, word-level LID, labels and sub-word alignment.
 
-Copied from `streaming_dataloader.ipynb` (Sections 2, 3, 5 and 6) so that the demo feeds the trained models exactly the
+Copied from `multitask_cs_pipeline.ipynb` (Sections 2, 3, 5 and 6) so that the demo feeds the trained models exactly the
 input they saw in training. Keep it in sync with the notebook: if `TOKEN_RE`, `TEXT_NORMALIZE`, the LID rules or
 `align_text` change there, change them here too (`backend/tests/test_pipeline.py` pins the notebook's toy outputs).
 

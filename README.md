@@ -12,7 +12,7 @@ The goal is to predict, from the historical prefix `x_1, ..., x_t` only, (i) whe
 
 | File | Purpose |
 |---|---|
-| `streaming_dataloader.ipynb` | End-to-end pipeline: dataset loading, LID, label generation, sub-word alignment, full-sequence streaming DataLoader, the naive baseline, and the causal multitask models (XLM-R and mBERT; 13-pair multilingual and the en-ko per-pair study in Section 9). |
+| `multitask_cs_pipeline.ipynb` | End-to-end pipeline: dataset loading, LID, label generation, sub-word alignment, full-sequence streaming DataLoader, the naive baseline, and the causal multitask models (XLM-R and mBERT; 13-pair multilingual and the en-ko per-pair study in Section 9). |
 | `pyproject.toml` / `uv.lock` | Python 3.12 environment (datasets, transformers, torch, lingua-language-detector, wordfreq, pandas, matplotlib). |
 
 ## Language pairs
@@ -185,7 +185,7 @@ uv sync
 huggingface-cli login
 
 # launch
-uv run jupyter lab streaming_dataloader.ipynb
+uv run jupyter lab multitask_cs_pipeline.ipynb
 ```
 
 Then run the cells top-to-bottom. The notebook loads SwitchLingua, builds the splits, generates labels, aligns sub-words, and includes the baseline and the multitask experiments. On Colab, preprocessing is cached to Google Drive so the four training runs (XLM-R / mBERT multilingual, en-ko XLM-R / mBERT) can each run in their own short session. Training the models requires GPU time; the checkpoints and tokenizer are not included in the repository.

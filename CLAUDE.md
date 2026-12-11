@@ -12,24 +12,24 @@ the spec below; cite requirements by their IDs (e.g. `R-EVAL-3`).
 
 @.claude/SPEC.md
 
-All code lives in `streaming_dataloader.ipynb`. The model and training loop (Phase 2) are not implemented yet.
+All code lives in `multitask_cs_pipeline.ipynb`. The model and training loop (Phase 2) are not implemented yet.
 `README.md` describes the original 6-pair Update 1 and may be behind the notebook.
 
 ## Commands
 
 ```bash
 uv sync                                    # Python 3.12 env in .venv
-uv run jupyter lab streaming_dataloader.ipynb
+uv run jupyter lab multitask_cs_pipeline.ipynb
 huggingface-cli login                      # needed once; the dataset is gated
 
 # Execute the whole notebook headlessly (≈30–40 min: every row is processed for 2 models × 2 punctuation modes)
 .venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \
-  --ExecutePreprocessor.kernel_name=python3 streaming_dataloader.ipynb --output-dir <dir> --output executed.ipynb
+  --ExecutePreprocessor.kernel_name=python3 multitask_cs_pipeline.ipynb --output-dir <dir> --output executed.ipynb
 
 # Fast smoke test (~30 s): run a copy with tiny sample sizes
 sed -e 's/ROWS_PER_PAIR_TYPE = 3400/ROWS_PER_PAIR_TYPE = 60/' -e 's/N_EVAL_ROWS = 300/N_EVAL_ROWS = 10/' \
   -e 's/TRAIN_ROWS_PER_PAIR = 5400/TRAIN_ROWS_PER_PAIR = 40/' \
-  streaming_dataloader.ipynb > /path/to/smoke.ipynb   # then nbconvert --execute it as above
+  multitask_cs_pipeline.ipynb > /path/to/smoke.ipynb   # then nbconvert --execute it as above
 ```
 
 There are no tests or linters. Verify changes with the smoke run first, then the full run. Executing in place
